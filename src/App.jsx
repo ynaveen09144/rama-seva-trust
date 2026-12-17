@@ -7,6 +7,7 @@ import MissionVision from './components/MissionVision';
 import Management from './components/Management';
 import EventsPublic from './components/EventsPublic';
 import Gallery from './components/Gallery';
+import ContactUs from './components/ContactUs';
 import AdminPortal from './components/AdminPortal';
 import Footer from './components/Footer';
 
@@ -49,7 +50,6 @@ const defaultAdmins = [
 function App() {
   const [activeTab, setActiveTab] = useState('mission');
 
-  // Events state
   const [events, setEvents] = useState(() => {
     const saved = localStorage.getItem('rama_seva_events');
     return saved ? JSON.parse(saved) : defaultEvents;
@@ -59,7 +59,6 @@ function App() {
     localStorage.setItem('rama_seva_events', JSON.stringify(events));
   }, [events]);
 
-  // Admins state
   const [admins, setAdmins] = useState(() => {
     const saved = localStorage.getItem('rama_seva_admins');
     return saved ? JSON.parse(saved) : defaultAdmins;
@@ -69,7 +68,6 @@ function App() {
     localStorage.setItem('rama_seva_admins', JSON.stringify(admins));
   }, [admins]);
 
-  // Gallery state (localStorage)
   const [photos, setPhotos] = useState(() => {
     const saved = localStorage.getItem('rama_seva_gallery');
     return saved ? JSON.parse(saved) : [];
@@ -101,6 +99,7 @@ function App() {
             currentAdmin={currentAdmin}
           />
         )}
+        {activeTab === 'contact' && <ContactUs />}
         {activeTab === 'admin' && (
           <AdminPortal
             admins={admins}

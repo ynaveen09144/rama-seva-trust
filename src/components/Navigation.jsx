@@ -28,6 +28,12 @@ function Navigation({ activeTab, setActiveTab }) {
         Gallery
       </button>
       <button
+        className={`tab-link ${activeTab === 'contact' ? 'active' : ''}`}
+        onClick={() => setActiveTab('contact')}
+      >
+        Contact Us
+      </button>
+      <button
         className={`tab-link ${activeTab === 'admin' ? 'active' : ''}`}
         onClick={() => setActiveTab('admin')}
       >
