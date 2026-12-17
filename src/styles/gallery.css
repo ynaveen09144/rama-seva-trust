@@ -1,0 +1,6 @@
+.gallery-restricted-notice {
+  background-color: #fff8f0;
+  border-left: 5px solid var(--primary-orange);
+  font-size: 0.95rem;
+  color: #5a4a3a;
+}
