@@ -75,7 +75,7 @@ function ContactUs() {
 
           <div className="contact-info-item">
             <span className="info-icon">📞</span>
-            <span>+91 98300 00000 / +91 33 2400 0000</span>
+            <span>+91 9840446514</span>
           </div>
 
           <div className="contact-info-item">
