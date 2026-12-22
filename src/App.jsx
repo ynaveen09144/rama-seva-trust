@@ -1,0 +1,118 @@
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+import Header from './components/Header';
+import Navigation from './components/Navigation';
+import Home from './components/Home';
+import MissionVision from './components/MissionVision';
+import Management from './components/Management';
+import EventsPublic from './components/EventsPublic';
+import Gallery from './components/Gallery';
+import ContactUs from './components/ContactUs';
+import AdminPortal from './components/AdminPortal';
+import Footer from './components/Footer';
+import SplashScreen from './components/SplashScreen';
+
+import galleryPhotos from './data/galleryPhotos';
+
+const defaultEvents = [
+  {
+    id: 1,
+    title: '22 Dec 2026 Free Health Check-up Camp – Rajabazar',
+    description:
+      'Free health check-up camp organized by Rama Seva Charitable Trust in collaboration with S.V.S Marwari Hospital. Free general check-up, doctor consultation, and essential health screening.',
+    date: '2026-12-22',
+    status: 'Completed',
+  },
+  {
+    id: 2,
+    title: '20 Dec 2026 Free Health Check-up Camp',
+    description:
+      'Free Eye Screening & Eye Check-up, Free General Health Check-up, Free ECG Test, Consultation with General Physician, Cataract & Vision Care Assistance, and Diabetic Test in collaboration with ASG Eye Hospital.',
+    date: '2026-12-20',
+    status: 'Completed',
+  },
+];
+
+const defaultAdmins = [
+  {
+    username: 'admin',
+    password: 'admin123',
+    name: 'Super Admin',
+    role: 'approved',
+  },
+];
+
+function App() {
+  const [activeTab, setActiveTab] = useState('home');
+  const [showSplash, setShowSplash] = useState(true);
+  const [fadingOut, setFadingOut] = useState(false);
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(() => setFadingOut(true), 1600);
+    const removeTimer = setTimeout(() => setShowSplash(false), 2100);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
+
+  // Bumped to v6 to include the 22 Dec 2026 Rajabazar camp
+  const [events, setEvents] = useState(() => {
+    const saved = localStorage.getItem('rama_seva_events_v6');
+    return saved ? JSON.parse(saved) : defaultEvents;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('rama_seva_events_v6', JSON.stringify(events));
+  }, [events]);
+
+  const [admins] = useState(() => {
+    const saved = localStorage.getItem('rama_seva_admins');
+    return saved ? JSON.parse(saved) : defaultAdmins;
+  });
+
+  const [photos, setPhotos] = useState(galleryPhotos);
+  const [currentAdmin, setCurrentAdmin] = useState(null);
+
+  return (
+    <div className="app">
+      {showSplash && <SplashScreen fadingOut={fadingOut} />}
+
+      <Header />
+      <Navigation activeTab={activeTab} setActiveTab={setActiveTab} />
+
+      <main className="main-content">
+        {activeTab === 'home' && (
+          <Home events={events} photos={photos} setActiveTab={setActiveTab} />
+        )}
+
+        {activeTab === 'mission' && <MissionVision />}
+        {activeTab === 'management' && <Management />}
+        {activeTab === 'events' && <EventsPublic events={events} />}
+        {activeTab === 'gallery' && (
+          <Gallery
+            photos={photos}
+            setPhotos={setPhotos}
+            currentAdmin={currentAdmin}
+          />
+        )}
+        {activeTab === 'contact' && <ContactUs />}
+        {activeTab === 'admin' && (
+          <AdminPortal
+            admins={admins}
+            setAdmins={() => {}}
+            events={events}
+            setEvents={setEvents}
+            currentAdmin={currentAdmin}
+            setCurrentAdmin={setCurrentAdmin}
+          />
+        )}
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
