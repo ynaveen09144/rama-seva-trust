@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 function EventsPublic({ events }) {
   return (
@@ -16,28 +16,35 @@ function EventsPublic({ events }) {
               </span>
             </div>
             <p>{event.description}</p>
+
             {event.date && (
               <p className="event-date">
-                <strong>Date:</strong>{" "}
-                {new Date(event.date).toLocaleDateString("en-IN", {
-                  weekday: "long",
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
+                <strong>Date:</strong>{' '}
+                {new Date(event.date).toLocaleDateString('en-IN', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
                 })}
               </p>
             )}
-            <p className="event-date">
-              <strong>Time:</strong> 10:00 AM to 1:00 PM
-            </p>
-            <p className="event-date">
-              <strong>Venue:</strong> 2 No. Ravindra Nagar, Link Road, Kolkata -
-              700060 (Near Community Center)
-            </p>
-            <p className="event-date">
-              <strong>Chief Guest:</strong> Hon&apos;ble Indiwar Tripathi (Addl.
-              District Judge, Alipore Judges Court)
-            </p>
+
+            {event.venue && (
+              <p className="event-date">
+                <strong>Venue:</strong> {event.venue}
+              </p>
+            )}
+
+            {event.partner && (
+              <p className="event-date">
+                <strong>In Collaboration With:</strong> {event.partner}
+              </p>
+            )}
+
+            {event.chiefGuest && (
+              <p className="event-date">
+                <strong>Chief Guest:</strong> {event.chiefGuest}
+              </p>
+            )}
           </div>
         ))}
         {events.length === 0 && <p>No events available at the moment.</p>}

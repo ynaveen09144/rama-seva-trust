@@ -23,6 +23,8 @@ const defaultEvents = [
       'Free health check-up camp organized by Rama Seva Charitable Trust in collaboration with S.V.S Marwari Hospital. Free general check-up, doctor consultation, and essential health screening.',
     date: '2026-12-22',
     status: 'Completed',
+    venue: 'Rajabazar, Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata – 9',
+    partner: 'S.V.S Marwari Hospital',
   },
   {
     id: 2,
@@ -31,6 +33,11 @@ const defaultEvents = [
       'Free Eye Screening & Eye Check-up, Free General Health Check-up, Free ECG Test, Consultation with General Physician, Cataract & Vision Care Assistance, and Diabetic Test in collaboration with ASG Eye Hospital.',
     date: '2026-12-20',
     status: 'Completed',
+    venue:
+      '2 No. Ravindra Nagar, Link Road, Kolkata - 700060 (Near Community Center)',
+    partner: 'ASG Eye Hospital',
+    chiefGuest:
+      "Hon'ble Indiwar Tripathi (Addl. District Judge, Alipore Judges Court)",
   },
 ];
 
@@ -57,14 +64,14 @@ function App() {
     };
   }, []);
 
-  // Bumped to v6 to include the 22 Dec 2026 Rajabazar camp
+  // v7 key clears previous cached events so the corrected Rajabazar venue shows immediately
   const [events, setEvents] = useState(() => {
-    const saved = localStorage.getItem('rama_seva_events_v6');
+    const saved = localStorage.getItem('rama_seva_events_v7');
     return saved ? JSON.parse(saved) : defaultEvents;
   });
 
   useEffect(() => {
-    localStorage.setItem('rama_seva_events_v6', JSON.stringify(events));
+    localStorage.setItem('rama_seva_events_v7', JSON.stringify(events));
   }, [events]);
 
   const [admins] = useState(() => {

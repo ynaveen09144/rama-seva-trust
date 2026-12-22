@@ -8,9 +8,11 @@ function Home({ events, photos, setActiveTab }) {
       id: 1,
       title: '22 Dec 2026 Free Health Check-up Camp – Rajabazar',
       description:
-        'Free health check-up camp organized by Rama Seva Charitable Trust in collaboration with S.V.S Marwari Hospital at Rajabazar Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata - 9.',
+        'Free health check-up camp organized by Rama Seva Charitable Trust in collaboration with S.V.S Marwari Hospital at Rajabazar, Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata – 9.',
       date: '2026-12-22',
       status: 'Completed',
+      venue: 'Rajabazar, Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata – 9',
+      partner: 'S.V.S Marwari Hospital',
     },
     {
       id: 2,
@@ -19,6 +21,9 @@ function Home({ events, photos, setActiveTab }) {
         'Free Eye Screening & Eye Check-up, Free General Health Check-up, Free ECG Test, Consultation with General Physician, Cataract & Vision Care Assistance, and Diabetic Test in collaboration with ASG Eye Hospital.',
       date: '2026-12-20',
       status: 'Completed',
+      venue:
+        '2 No. Ravindra Nagar, Link Road, Kolkata - 700060 (Near Community Center)',
+      partner: 'ASG Eye Hospital',
     },
   ];
 
@@ -57,7 +62,6 @@ function Home({ events, photos, setActiveTab }) {
 
   return (
     <section className="home-section">
-      {/* HERO BANNER */}
       <div className="home-hero">
         <div className="home-hero-content">
           <span className="home-badge">Regd. No. 163000518 • Kolkata</span>
@@ -94,7 +98,6 @@ function Home({ events, photos, setActiveTab }) {
         </div>
       </div>
 
-      {/* CAROUSEL AT TOP */}
       <div className="home-block">
         <div className="home-block-header">
           <h2 className="section-title">Health Camp Gallery Highlights</h2>
@@ -168,7 +171,6 @@ function Home({ events, photos, setActiveTab }) {
         )}
       </div>
 
-      {/* HEALTH IMPACT STATS */}
       <div className="home-stats-grid">
         <div className="home-stat-card">
           <h3>3,500+</h3>
@@ -188,7 +190,6 @@ function Home({ events, photos, setActiveTab }) {
         </div>
       </div>
 
-      {/* ABOUT */}
       <div className="card home-about-card">
         <h3>Our Health Camp Mission</h3>
         <p>
@@ -200,7 +201,6 @@ function Home({ events, photos, setActiveTab }) {
         </p>
       </div>
 
-      {/* RECENT HEALTH CAMPS */}
       <div className="home-block">
         <div className="home-block-header">
           <h2 className="section-title">Completed &amp; Upcoming Health Camps</h2>
@@ -224,6 +224,7 @@ function Home({ events, photos, setActiveTab }) {
                 </span>
               </div>
               <p>{event.description}</p>
+
               {event.date && (
                 <p className="event-date">
                   <strong>Date:</strong>{' '}
@@ -232,6 +233,18 @@ function Home({ events, photos, setActiveTab }) {
                     month: 'short',
                     year: 'numeric',
                   })}
+                </p>
+              )}
+
+              {event.venue && (
+                <p className="event-date">
+                  <strong>Venue:</strong> {event.venue}
+                </p>
+              )}
+
+              {event.partner && (
+                <p className="event-date">
+                  <strong>In Collaboration With:</strong> {event.partner}
                 </p>
               )}
             </div>
