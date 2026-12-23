@@ -1,24 +1,24 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 
 function Gallery({ photos, setPhotos, currentAdmin }) {
-  const [caption, setCaption] = useState("");
+  const [caption, setCaption] = useState('');
   const [preview, setPreview] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setError("Please select a valid image file.");
+    if (!file.type.startsWith('image/')) {
+      setError('Please select a valid image file.');
       return;
     }
 
     const reader = new FileReader();
     reader.onloadend = () => {
       setPreview(reader.result);
-      setError("");
+      setError('');
     };
     reader.readAsDataURL(file);
   };
@@ -26,32 +26,32 @@ function Gallery({ photos, setPhotos, currentAdmin }) {
   const handleUpload = (e) => {
     e.preventDefault();
     if (!currentAdmin) {
-      setError("Only logged-in administrators can upload photos.");
+      setError('Only logged-in administrators can upload photos.');
       return;
     }
     if (!preview) {
-      setError("Please choose a photo to upload.");
+      setError('Please choose a photo to upload.');
       return;
     }
 
     const newPhoto = {
       id: Date.now(),
       src: preview,
-      caption: caption.trim() || "Free Health Check-up Camp",
+      caption: caption.trim() || 'Free Health Check-up Camp',
       uploadedBy: currentAdmin.name,
-      date: "20 Dec 2026",
+      date: '20 Dec 2026',
     };
 
     setPhotos((prev) => [newPhoto, ...prev]);
-    setCaption("");
+    setCaption('');
     setPreview(null);
-    setError("");
+    setError('');
     e.target.reset();
   };
 
   const handleDelete = (id) => {
     if (!currentAdmin) return;
-    if (window.confirm("Are you sure you want to delete this photo?")) {
+    if (window.confirm('Are you sure you want to delete this photo?')) {
       setPhotos((prev) => prev.filter((p) => p.id !== id));
     }
   };
@@ -60,7 +60,7 @@ function Gallery({ photos, setPhotos, currentAdmin }) {
     <section>
       <h2 className="section-title">Photo Gallery</h2>
 
-      {currentAdmin ? (
+      {currentAdmin && (
         <div className="card gallery-upload-card">
           <h3>Share a Photo</h3>
           <p className="helper-text">
@@ -105,13 +105,6 @@ function Gallery({ photos, setPhotos, currentAdmin }) {
             </div>
           </form>
         </div>
-      ) : (
-        <div className="card gallery-restricted-notice">
-          <p>
-            <strong>View-Only Gallery:</strong> Only registered and logged-in
-            administrators can upload or delete photos.
-          </p>
-        </div>
       )}
 
       {photos.length === 0 ? (
@@ -152,7 +145,6 @@ function Gallery({ photos, setPhotos, currentAdmin }) {
         </div>
       )}
 
-      {/* LIGHTBOX MODAL */}
       {lightboxPhoto && (
         <div
           className="lightbox-overlay"

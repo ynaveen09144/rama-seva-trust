@@ -55,13 +55,13 @@ function ContactUs() {
                 Nagar, Link Road, Kolkata - 700060 (Near Community Center)
               </p>
               <p>
-                <strong>Contact Person:</strong> Adv. Pramod Shaw
+                <strong>Contact Person:</strong> Managing Trustee
               </p>
               <p>
                 <strong>E-mail:</strong> info@ramasevatrust.org
               </p>
               <p>
-                <strong>Contact:</strong> +91 9840446514
+                <strong>Contact:</strong> +91 98300 00000
               </p>
             </div>
           </div>
@@ -75,7 +75,7 @@ function ContactUs() {
 
           <div className="contact-info-item">
             <span className="info-icon">📞</span>
-            <span>+91 9840446514</span>
+            <span>+91 98300 00000 / +91 33 2400 0000</span>
           </div>
 
           <div className="contact-info-item">
@@ -112,7 +112,7 @@ function ContactUs() {
             <span>Mon - Sat: 9:15 AM to 5:15 PM</span>
           </div>
 
-          {/* Social Media Icons: Facebook, Instagram, X, YouTube */}
+          {/* Social Media Icons */}
           <div className="contact-socials">
             {/* Facebook */}
             <a
@@ -127,9 +127,9 @@ function ContactUs() {
               </svg>
             </a>
 
-            {/* Instagram */}
+            {/* Instagram (Your Official Page) */}
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/ramasevacharitabletrust?cnvx=Z2FwNGJwdWRjZTdl"
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
