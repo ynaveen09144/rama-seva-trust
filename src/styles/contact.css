@@ -1,0 +1,141 @@
+.contact-hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  background: #fdf8e8;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.contact-hero-left {
+  padding: clamp(20px, 4vw, 36px);
+  background: #fdf6e3;
+}
+
+.contact-hero-left h2 {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.contact-hero-right {
+  padding: clamp(18px, 3.5vw, 28px);
+  background: #fceec7;
+}
+
+.branch-detail-box {
+  margin-top: 10px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #f0c36d;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.contact-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  margin-bottom: 35px;
+}
+
+.contact-yellow-card {
+  background: #f5cf5b;
+  border-radius: 14px;
+  padding: clamp(18px, 3vw, 26px);
+  color: #222;
+}
+
+.contact-yellow-card h3 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+}
+
+.contact-socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.social-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-2px);
+}
+
+.social-icon.facebook {
+  background: #1877f2;
+}
+.social-icon.instagram {
+  background: radial-gradient(
+    circle at 30% 107%,
+    #fdf497 0%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285aeb 90%
+  );
+}
+.social-icon.x-twitter {
+  background: #000000;
+}
+.social-icon.youtube {
+  background: #ff0000;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.contact-field input,
+.contact-field textarea {
+  border: none;
+  border-bottom: 1.5px solid #888;
+  padding: 7px 2px;
+  background: transparent;
+  font-size: 0.92rem;
+}
+
+.contact-submit-btn {
+  background: #0d2620;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-family: "Fredoka", sans-serif;
+  width: 100%;
+  cursor: pointer;
+}
