@@ -57,7 +57,7 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
         id: Date.now(),
         src: imageUrl,
         caption: caption.trim(),
-        uploadedBy: currentAdmin.name,
+        uploadedBy: "Rama Seva Trust", // Fixed: Always displays "By Rama Seva Trust"
         date: formatDisplayDate(date),
         isoDate: date,
       };
@@ -180,7 +180,13 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
               <div className="gallery-item-info">
                 <h4>{photo.caption}</h4>
                 <div className="gallery-meta">
-                  <small>By {photo.uploadedBy}</small>
+                  {/* Ensures existing old photos also show "By Rama Seva Trust" */}
+                  <small>
+                    By{" "}
+                    {photo.uploadedBy === "Super Admin" || !photo.uploadedBy
+                      ? "Rama Seva Trust"
+                      : photo.uploadedBy}
+                  </small>
                 </div>
                 {currentAdmin && (
                   <button
