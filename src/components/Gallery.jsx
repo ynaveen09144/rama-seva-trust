@@ -119,6 +119,17 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
               </div>
 
               <div className="form-group">
+                <label>Caption *</label>
+                <input
+                  type="text"
+                  value={caption}
+                  onChange={(e) => setCaption(e.target.value)}
+                  placeholder="e.g., 20 Dec 2026 Free Health Check-up Camp"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
                 <label>Photo Date *</label>
                 <input
                   type="date"
@@ -127,17 +138,6 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
                   required
                 />
               </div>
-            </div>
-
-            <div className="form-group">
-              <label>Caption *</label>
-              <input
-                type="text"
-                value={caption}
-                onChange={(e) => setCaption(e.target.value)}
-                placeholder="e.g., 20 Dec 2026 Free Health Check-up Camp"
-                required
-              />
             </div>
 
             {preview && (
