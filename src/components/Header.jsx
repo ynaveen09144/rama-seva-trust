@@ -8,7 +8,16 @@ function Header() {
       <div className="top-bar">
         <div className="logo-box">
           <img src={logoImg} alt="Rama Seva Charitable Trust Logo" />
+          <div className="logo-motto">
+            <span className="logo-motto-hi">
+              सेवा परमो धर्मः • सेवा सर्वोपरि
+            </span>
+            <span className="logo-motto-en">
+              Seva Parmo Dharmah • Service to Society is Supreme
+            </span>
+          </div>
         </div>
+
         <div className="banner-box">
           <img
             src={bannerImg}

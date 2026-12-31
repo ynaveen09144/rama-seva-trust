@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 function Home({ events, photos, setActiveTab }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -6,24 +6,24 @@ function Home({ events, photos, setActiveTab }) {
   const defaultHomeEvents = [
     {
       id: 1,
-      title: '22 Dec 2026 Free Health Check-up Camp – Rajabazar',
+      title: "22 Dec 2026 Free Health Check-up Camp – Rajabazar",
       description:
-        'Free health check-up camp organized by Rama Seva Charitable Trust in collaboration with S.V.S Marwari Hospital at Rajabazar, Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata – 9.',
-      date: '2026-12-22',
-      status: 'Completed',
-      venue: 'Rajabazar, Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata – 9',
-      partner: 'S.V.S Marwari Hospital',
+        "Free health check-up camp organized by Rama Seva Charitable Trust in collaboration with S.V.S Marwari Hospital at Rajabazar, Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata – 9.",
+      date: "2026-12-22",
+      status: "Completed",
+      venue: "Rajabazar, Dhar Bagan, Dr. M.N. Chatterjee Lane, Kolkata – 9",
+      partner: "S.V.S Marwari Hospital",
     },
     {
       id: 2,
-      title: '20 Dec 2026 Free Health Check-up Camp',
+      title: "20 Dec 2026 Free Health Check-up Camp",
       description:
-        'Free Eye Screening & Eye Check-up, Free General Health Check-up, Free ECG Test, Consultation with General Physician, Cataract & Vision Care Assistance, and Diabetic Test in collaboration with ASG Eye Hospital.',
-      date: '2026-12-20',
-      status: 'Completed',
+        "Free Eye Screening & Eye Check-up, Free General Health Check-up, Free ECG Test, Consultation with General Physician, Cataract & Vision Care Assistance, and Diabetic Test in collaboration with ASG Eye Hospital.",
+      date: "2026-12-20",
+      status: "Completed",
       venue:
-        '2 No. Ravindra Nagar, Link Road, Kolkata - 700060 (Near Community Center)',
-      partner: 'ASG Eye Hospital',
+        "2 No. Ravindra Nagar, Link Road, Kolkata - 700060 (Near Community Center)",
+      partner: "ASG Eye Hospital",
     },
   ];
 
@@ -51,7 +51,7 @@ function Home({ events, photos, setActiveTab }) {
   const handlePrev = () => {
     if (latestPhotos.length === 0) return;
     setCurrentSlide((prev) =>
-      prev === 0 ? latestPhotos.length - 1 : prev - 1
+      prev === 0 ? latestPhotos.length - 1 : prev - 1,
     );
   };
 
@@ -66,8 +66,8 @@ function Home({ events, photos, setActiveTab }) {
         <div className="home-hero-content">
           <span className="home-badge">Regd. No. 163000518 • Kolkata</span>
           <h1>
-            सेवा परमो धर्मः <br />
-            <span>Service to Society is Supreme</span>
+            सेवा परमो धर्मः • सेवा सर्वोपरि <br />
+            <span>Seva Parmo Dharmah • Service to Society is Supreme</span>
           </h1>
           <p>
             Welcome to <strong>Rama Seva Charitable Trust</strong>. We are
@@ -78,19 +78,19 @@ function Home({ events, photos, setActiveTab }) {
           <div className="home-hero-buttons">
             <button
               className="btn-primary"
-              onClick={() => setActiveTab('events')}
+              onClick={() => setActiveTab("events")}
             >
               View Health Camps
             </button>
             <button
               className="btn-secondary home-btn-outline"
-              onClick={() => setActiveTab('gallery')}
+              onClick={() => setActiveTab("gallery")}
             >
               Camp Photos
             </button>
             <button
               className="btn-secondary home-btn-outline"
-              onClick={() => setActiveTab('contact')}
+              onClick={() => setActiveTab("contact")}
             >
               Contact Us
             </button>
@@ -103,7 +103,7 @@ function Home({ events, photos, setActiveTab }) {
           <h2 className="section-title">Health Camp Gallery Highlights</h2>
           <button
             className="home-link-btn"
-            onClick={() => setActiveTab('gallery')}
+            onClick={() => setActiveTab("gallery")}
           >
             View Full Gallery →
           </button>
@@ -158,7 +158,7 @@ function Home({ events, photos, setActiveTab }) {
                     <button
                       key={photo.id}
                       className={`carousel-dot ${
-                        index === currentSlide ? 'active' : ''
+                        index === currentSlide ? "active" : ""
                       }`}
                       onClick={() => setCurrentSlide(index)}
                       aria-label={`Go to slide ${index + 1}`}
@@ -194,19 +194,21 @@ function Home({ events, photos, setActiveTab }) {
         <h3>Our Health Camp Mission</h3>
         <p>
           <strong>Rama Seva Charitable Trust</strong> organizes free community
-          health check-up camps across Kolkata. Our camps provide blood
-          pressure and sugar testing, eye check-ups, general physician
-          consultations, and free medicine distribution for those who cannot
-          afford regular healthcare.
+          health check-up camps across Kolkata. Our camps provide blood pressure
+          and sugar testing, eye check-ups, general physician consultations, and
+          free medicine distribution for those who cannot afford regular
+          healthcare.
         </p>
       </div>
 
       <div className="home-block">
         <div className="home-block-header">
-          <h2 className="section-title">Completed &amp; Upcoming Health Camps</h2>
+          <h2 className="section-title">
+            Completed &amp; Upcoming Health Camps
+          </h2>
           <button
             className="home-link-btn"
-            onClick={() => setActiveTab('events')}
+            onClick={() => setActiveTab("events")}
           >
             View All Camps →
           </button>
@@ -227,11 +229,11 @@ function Home({ events, photos, setActiveTab }) {
 
               {event.date && (
                 <p className="event-date">
-                  <strong>Date:</strong>{' '}
-                  {new Date(event.date).toLocaleDateString('en-IN', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
+                  <strong>Date:</strong>{" "}
+                  {new Date(event.date).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
                   })}
                 </p>
               )}

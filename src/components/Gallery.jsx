@@ -3,6 +3,7 @@ import { uploadToCloudinary } from "../services/storageService";
 
 function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
   const [caption, setCaption] = useState("");
+  const [date, setDate] = useState("2026-12-20");
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -17,6 +18,16 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
     setError("");
   };
 
+  const formatDisplayDate = (isoDate) => {
+    if (!isoDate) return "";
+    const d = new Date(isoDate + "T00:00:00");
+    return d.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   const handleUpload = async (e) => {
     e.preventDefault();
     if (!currentAdmin) {
@@ -25,6 +36,14 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
     }
     if (!file) {
       setError("Please choose a photo to upload.");
+      return;
+    }
+    if (!caption.trim()) {
+      setError("Please enter a caption for the photo.");
+      return;
+    }
+    if (!date) {
+      setError("Please select a date for the photo.");
       return;
     }
 
@@ -37,9 +56,10 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
       const newPhoto = {
         id: Date.now(),
         src: imageUrl,
-        caption: caption.trim() || "20 Dec 2026 Free Health Check-up Camp",
+        caption: caption.trim(),
         uploadedBy: currentAdmin.name,
-        date: "20 Dec 2026",
+        date: formatDisplayDate(date),
+        isoDate: date,
       };
 
       const updatedPhotos = [newPhoto, ...photos];
@@ -47,6 +67,7 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
       await saveAllData({ photos: updatedPhotos });
 
       setCaption("");
+      setDate("2026-12-20");
       setFile(null);
       setPreview(null);
       e.target.reset();
@@ -88,22 +109,35 @@ function Gallery({ photos, setPhotos, currentAdmin, saveAllData }) {
           <form onSubmit={handleUpload} className="admin-form">
             <div className="form-row">
               <div className="form-group">
-                <label>Select Photo</label>
+                <label>Select Photo *</label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={handleFileChange}
+                  required
                 />
               </div>
+
               <div className="form-group">
-                <label>Caption (Optional)</label>
+                <label>Photo Date *</label>
                 <input
-                  type="text"
-                  value={caption}
-                  onChange={(e) => setCaption(e.target.value)}
-                  placeholder="e.g., 20 Dec 2026 Free Health Check-up Camp"
+                  type="date"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  required
                 />
               </div>
+            </div>
+
+            <div className="form-group">
+              <label>Caption *</label>
+              <input
+                type="text"
+                value={caption}
+                onChange={(e) => setCaption(e.target.value)}
+                placeholder="e.g., 20 Dec 2026 Free Health Check-up Camp"
+                required
+              />
             </div>
 
             {preview && (

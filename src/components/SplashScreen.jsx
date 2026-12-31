@@ -13,10 +13,14 @@ function SplashScreen({ fadingOut }) {
       <div className="splash-logo-wrap">
         <img src={logoImg} alt="Rama Seva Charitable Trust Logo" />
       </div>
+
       <div className="splash-title">Rama Seva Charitable Trust</div>
+
+      <div className="splash-quote-hi">सेवा परमो धर्मः • सेवा सर्वोपरि</div>
       <div className="splash-subtitle">
-        सेवा परमो धर्मः • Service to Society is Supreme
+        Seva Parmo Dharmah • Service to Society is Supreme
       </div>
+
       <div className="splash-loader-bar">
         <div className="splash-loader-fill" />
       </div>

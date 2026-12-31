@@ -1,4 +1,3 @@
-// ================= CENTRAL CLOUD CONFIG =================
 const CLOUDINARY_CLOUD_NAME = "lkwcwcvg";
 const CLOUDINARY_UPLOAD_PRESET = "rama_seva_preset";
 
@@ -13,26 +12,17 @@ const binHeaders = {
   "X-Master-Key": MASTER_KEY,
 };
 
-// ================= FETCH CENTRAL DATA =================
 export async function fetchCentralData() {
-  const res = await fetch(`${JSONBIN_URL}/latest`, {
-    headers: binHeaders,
-  });
-
-  if (!res.ok) {
-    throw new Error(`JSONBin fetch failed (${res.status})`);
-  }
-
+  const res = await fetch(`${JSONBIN_URL}/latest`, { headers: binHeaders });
+  if (!res.ok) throw new Error(`JSONBin fetch failed (${res.status})`);
   const json = await res.json();
   const record = json.record || {};
-
   return {
     events: Array.isArray(record.events) ? record.events : [],
     photos: Array.isArray(record.photos) ? record.photos : [],
   };
 }
 
-// ================= SAVE CENTRAL DATA =================
 export async function saveCentralData(data) {
   const res = await fetch(JSONBIN_URL, {
     method: "PUT",
@@ -42,16 +32,13 @@ export async function saveCentralData(data) {
       photos: data.photos || [],
     }),
   });
-
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`JSONBin save failed (${res.status}): ${text}`);
   }
-
   return await res.json();
 }
 
-// ================= UPLOAD PHOTO TO CLOUDINARY =================
 export async function uploadToCloudinary(file) {
   const formData = new FormData();
   formData.append("file", file);
@@ -66,12 +53,10 @@ export async function uploadToCloudinary(file) {
   );
 
   const data = await res.json();
-
   if (!res.ok || !data.secure_url) {
     throw new Error(
       data.error?.message || `Cloudinary upload failed (${res.status})`,
     );
   }
-
   return data.secure_url;
 }

@@ -15,8 +15,11 @@ function Footer() {
       </div>
 
       <div className="motto-text">
-        <p>सेवा परमो धर्मः • Seva Parmo Dharmah</p>
-        <p style={{ fontSize: "0.85rem", marginTop: "6px", opacity: 0.85 }}>
+        <p>सेवा परमो धर्मः • सेवा सर्वोपरि</p>
+        <p style={{ fontSize: "0.85rem", marginTop: "4px", opacity: 0.9 }}>
+          Seva Parmo Dharmah • Service to Society is Supreme
+        </p>
+        <p style={{ fontSize: "0.8rem", marginTop: "6px", opacity: 0.8 }}>
           Rama Seva Charitable Trust | Regd. No. 163000518 |
           contact@ramasevacharitabletrust.com
         </p>
